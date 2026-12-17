@@ -5,7 +5,8 @@
   <title>Tru Mi Eyes | Wedding and portrait photographer, Johannesburg</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="George Bridger photographs weddings, couples, families, banquets and portraits in Johannesburg, rain or shine. See the work and check your date on WhatsApp.">
-  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://trumieyes.co.za/">
   <meta name="theme-color" content="#fafaf8">
@@ -54,20 +55,21 @@
       <nav class="head__nav" aria-label="Main">
         <a href="#photos">Photos</a>
         <a href="#george">About George</a>
-        <a class="head__keep" href="https://tru-mi-eyes.vercel.app/login">Client sign in</a>
+        <a href="https://tru-mi-eyes.vercel.app/login">Client sign in</a>
         <a class="btn btn--small" href="#enquire">Check your date</a>
       </nav>
+      <button class="burger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </header>
 
   <main>
     <section class="gate" data-scene="gate">
       <div class="gate__pin">
-        <div class="slide is-on" data-kind="weddings" data-x="0.524" data-y="0.275" data-zoom="528"><img src="img/sunset-kiss-1400.webp" srcset="img/sunset-kiss-520.webp 520w, img/sunset-kiss-900.webp 900w, img/sunset-kiss-1400.webp 1334w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="1334" height="886" fetchpriority="high" decoding="async" alt="Bride and groom kissing with the low sun behind them"><i class="veil"></i></div>
-        <div class="slide" data-kind="banquets" data-x="0.515" data-y="0.235" data-zoom="640" aria-hidden=true><img src="img/mural-pair-1400.webp" srcset="img/mural-pair-520.webp 520w, img/mural-pair-900.webp 900w, img/mural-pair-1400.webp 1334w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="1334" height="886" fetchpriority="low" decoding="async" alt="Couple in matching red and gold formal wear against a painted wall"><i class="veil"></i></div>
-        <div class="slide" data-kind="portraits" data-x="0.682" data-y="0.31" data-zoom="900" aria-hidden=true><img src="img/field-1400.webp" srcset="img/field-520.webp 520w, img/field-900.webp 900w, img/field-1400.webp 1334w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="1334" height="886" fetchpriority="low" decoding="async" alt="Woman with curly hair resting her chin on her hand in long dry grass"><i class="veil"></i></div>
-        <div class="slide" data-kind="weddings" data-x="0.42" data-y="0.43" data-zoom="640" aria-hidden=true><img src="img/forehead-1400.webp" srcset="img/forehead-520.webp 520w, img/forehead-900.webp 900w, img/forehead-1400.webp 1334w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="1334" height="823" fetchpriority="low" decoding="async" alt="Bride and groom with foreheads together, smiling"><i class="veil"></i></div>
-        <div class="slide" data-kind="weddings" data-x="0.513" data-y="0.29" data-zoom="1150" aria-hidden=true><img src="img/arch-1400.webp" srcset="img/arch-520.webp 520w, img/arch-900.webp 900w, img/arch-1400.webp 1334w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="1334" height="886" fetchpriority="low" decoding="async" alt="Bride and groom lit from behind in a garden archway at night"><i class="veil"></i></div>
+        <div class="slide is-on" data-kind="weddings" data-x="0.524" data-y="0.275" data-zoom="528"><img src="img/sunset-kiss-1400.webp" srcset="img/sunset-kiss-520.webp 520w, img/sunset-kiss-900.webp 900w, img/sunset-kiss-1400.webp 1334w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="1334" height="886" fetchpriority=high decoding="async" alt="Bride and groom kissing with the low sun behind them"><i class="veil"></i></div>
+        <div class="slide" data-kind="banquets" data-x="0.515" data-y="0.235" data-zoom="640" aria-hidden=true><img data-src="img/mural-pair-1400.webp" data-srcset="img/mural-pair-520.webp 520w, img/mural-pair-900.webp 900w, img/mural-pair-1400.webp 1334w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="1334" height="886" decoding="async" alt="Couple in matching red and gold formal wear against a painted wall"><i class="veil"></i></div>
+        <div class="slide" data-kind="portraits" data-x="0.682" data-y="0.31" data-zoom="900" aria-hidden=true><img data-src="img/field-1400.webp" data-srcset="img/field-520.webp 520w, img/field-900.webp 900w, img/field-1400.webp 1334w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="1334" height="886" decoding="async" alt="Woman with curly hair resting her chin on her hand in long dry grass"><i class="veil"></i></div>
+        <div class="slide" data-kind="weddings" data-x="0.42" data-y="0.43" data-zoom="640" aria-hidden=true><img data-src="img/forehead-1400.webp" data-srcset="img/forehead-520.webp 520w, img/forehead-900.webp 900w, img/forehead-1400.webp 1334w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="1334" height="823" decoding="async" alt="Bride and groom with foreheads together, smiling"><i class="veil"></i></div>
+        <div class="slide" data-kind="weddings" data-x="0.513" data-y="0.29" data-zoom="1150" aria-hidden=true><img data-src="img/arch-1400.webp" data-srcset="img/arch-520.webp 520w, img/arch-900.webp 900w, img/arch-1400.webp 1334w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="1334" height="886" decoding="async" alt="Bride and groom lit from behind in a garden archway at night"><i class="veil"></i></div>
         <div class="gate__after">
           <div class="wrap">
             <p>He puts people at ease, then photographs what shows up. Couples, families and banquets in Johannesburg, rain or shine.</p>
@@ -80,22 +82,22 @@
         <i class="gate__mid"></i>
         <div class="gate__top"><i></i><b></b><i></i></div>
         <ul class="wheel" aria-label="A few of George’s photos">
-          <li data-kind="weddings"><button type="button" data-open="earring" aria-label="Open photo: Bride fastening a pearl earring in a mirror"><img src="img/earring-520.webp" srcset="img/earring-520.webp 520w, img/earring-900.webp 900w, img/earring-1400.webp 1295w" sizes="(max-width: 760px) 260px, 30vw" width="1295" height="886" style="object-position: 26% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="weddings"><button type="button" data-open="bridge" aria-label="Open photo: Bride and groom leaning in to kiss on a wooden bridge"><img src="img/bridge-520.webp" srcset="img/bridge-520.webp 520w, img/bridge-900.webp 900w, img/bridge-1400.webp 1334w" sizes="(max-width: 760px) 260px, 30vw" width="1334" height="886" style="object-position: 52% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="weddings"><button type="button" data-open="walking" aria-label="Open photo: Bride laughing as she walks hand in hand with her groom, in sepia"><img src="img/walking-520.webp" srcset="img/walking-520.webp 520w, img/walking-900.webp 900w, img/walking-1400.webp 1334w" sizes="(max-width: 760px) 260px, 30vw" width="1334" height="886" style="object-position: 43% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="weddings"><button type="button" data-open="waterfall" aria-label="Open photo: Bride in a white mermaid gown beside a waterfall and rock pool"><img src="img/waterfall-520.webp" srcset="img/waterfall-520.webp 520w, img/waterfall-900.webp 900w, img/waterfall-1400.webp 1334w" sizes="(max-width: 760px) 260px, 30vw" width="1334" height="886" style="object-position: 76% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="weddings"><button type="button" data-open="forehead" aria-label="Open photo: Bride and groom with foreheads together, smiling"><img src="img/forehead-520.webp" srcset="img/forehead-520.webp 520w, img/forehead-900.webp 900w, img/forehead-1400.webp 1334w" sizes="(max-width: 760px) 260px, 30vw" width="1334" height="823" style="object-position: 42% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="weddings"><button type="button" data-open="garden-bride" aria-label="Open photo: Bride in a full tulle gown smiling on a garden walkway"><img src="img/garden-bride-520.webp" srcset="img/garden-bride-520.webp 520w, img/garden-bride-900.webp 900w, img/garden-bride-1400.webp 1334w" sizes="(max-width: 760px) 260px, 30vw" width="1334" height="886" style="object-position: 48% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="banquets"><button type="button" data-open="red-bag" aria-label="Open photo: Young woman in a black sequin gown and long gloves holding a red handbag"><img src="img/red-bag-520.webp" srcset="img/red-bag-520.webp 520w, img/red-bag-900.webp 900w, img/red-bag-1400.webp 1311w" sizes="(max-width: 760px) 260px, 30vw" width="1311" height="886" style="object-position: 56% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="banquets"><button type="button" data-open="mirror-suit" aria-label="Open photo: Young man in a velvet tuxedo facing a silver framed mirror"><img src="img/mirror-suit-520.webp" srcset="img/mirror-suit-520.webp 520w, img/mirror-suit-1400.webp 652w" sizes="(max-width: 760px) 260px, 30vw" width="652" height="982" style="object-position: 50% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="banquets"><button type="button" data-open="newtown" aria-label="Open photo: Couple in banquet wear under a graffitied flyover"><img src="img/newtown-520.webp" srcset="img/newtown-520.webp 520w, img/newtown-900.webp 900w, img/newtown-1400.webp 1334w" sizes="(max-width: 760px) 260px, 30vw" width="1334" height="886" style="object-position: 54% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="banquets"><button type="button" data-open="river-gown" aria-label="Open photo: Young woman holding out the skirt of a blue sequin gown in a stream"><img src="img/river-gown-520.webp" srcset="img/river-gown-520.webp 520w, img/river-gown-900.webp 900w, img/river-gown-1400.webp 1334w" sizes="(max-width: 760px) 260px, 30vw" width="1334" height="886" style="object-position: 51% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="banquets"><button type="button" data-open="mustang" aria-label="Open photo: Young woman in a rose gold gown stepping out of a red car"><img src="img/mustang-520.webp" srcset="img/mustang-520.webp 520w, img/mustang-900.webp 900w, img/mustang-1400.webp 1334w" sizes="(max-width: 760px) 260px, 30vw" width="1334" height="872" style="object-position: 66% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="portraits"><button type="button" data-open="half-face" aria-label="Open photo: Woman with a dark fringe half hidden behind a painted wall"><img src="img/half-face-520.webp" srcset="img/half-face-520.webp 520w, img/half-face-900.webp 900w, img/half-face-1400.webp 1334w" sizes="(max-width: 760px) 260px, 30vw" width="1334" height="886" style="object-position: 58% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="portraits"><button type="button" data-open="cameo" aria-label="Open photo: Studio portrait of a woman in a leather corset and cameo necklace"><img src="img/cameo-520.webp" srcset="img/cameo-520.webp 520w, img/cameo-1400.webp 652w" sizes="(max-width: 760px) 260px, 30vw" width="652" height="982" style="object-position: 50% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="portraits"><button type="button" data-open="field" aria-label="Open photo: Woman with curly hair resting her chin on her hand in long dry grass"><img src="img/field-520.webp" srcset="img/field-520.webp 520w, img/field-900.webp 900w, img/field-1400.webp 1334w" sizes="(max-width: 760px) 260px, 30vw" width="1334" height="886" style="object-position: 72% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="portraits"><button type="button" data-open="reflection" aria-label="Open photo: Woman in a fur gilet with her face reflected in dark metal"><img src="img/reflection-520.webp" srcset="img/reflection-520.webp 520w, img/reflection-1400.webp 652w" sizes="(max-width: 760px) 260px, 30vw" width="652" height="982" style="object-position: 50% 50%" decoding="async" alt=""></button></li>
-          <li data-kind="portraits"><button type="button" data-open="monochrome" aria-label="Open photo: Black and white close portrait of a woman looking away"><img src="img/monochrome-520.webp" srcset="img/monochrome-520.webp 520w, img/monochrome-1400.webp 652w" sizes="(max-width: 760px) 260px, 30vw" width="652" height="982" style="object-position: 50% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="weddings"><button type="button" data-open="earring" aria-label="Open photo: Bride fastening a pearl earring in a mirror"><img src="img/earring-520.webp" srcset="img/earring-520.webp 520w, img/earring-900.webp 900w, img/earring-1400.webp 1295w" sizes="(max-width: 760px) 150px, 15vw" width="1295" height="886" style="object-position: 26% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="weddings"><button type="button" data-open="bridge" aria-label="Open photo: Bride and groom leaning in to kiss on a wooden bridge"><img src="img/bridge-520.webp" srcset="img/bridge-520.webp 520w, img/bridge-900.webp 900w, img/bridge-1400.webp 1334w" sizes="(max-width: 760px) 150px, 15vw" width="1334" height="886" style="object-position: 52% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="weddings"><button type="button" data-open="walking" aria-label="Open photo: Bride laughing as she walks hand in hand with her groom, in sepia"><img src="img/walking-520.webp" srcset="img/walking-520.webp 520w, img/walking-900.webp 900w, img/walking-1400.webp 1334w" sizes="(max-width: 760px) 150px, 15vw" width="1334" height="886" style="object-position: 43% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="weddings"><button type="button" data-open="waterfall" aria-label="Open photo: Bride in a white mermaid gown beside a waterfall and rock pool"><img src="img/waterfall-520.webp" srcset="img/waterfall-520.webp 520w, img/waterfall-900.webp 900w, img/waterfall-1400.webp 1334w" sizes="(max-width: 760px) 150px, 15vw" width="1334" height="886" style="object-position: 76% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="weddings"><button type="button" data-open="forehead" aria-label="Open photo: Bride and groom with foreheads together, smiling"><img src="img/forehead-520.webp" srcset="img/forehead-520.webp 520w, img/forehead-900.webp 900w, img/forehead-1400.webp 1334w" sizes="(max-width: 760px) 150px, 15vw" width="1334" height="823" style="object-position: 42% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="weddings"><button type="button" data-open="garden-bride" aria-label="Open photo: Bride in a full tulle gown smiling on a garden walkway"><img src="img/garden-bride-520.webp" srcset="img/garden-bride-520.webp 520w, img/garden-bride-900.webp 900w, img/garden-bride-1400.webp 1334w" sizes="(max-width: 760px) 150px, 15vw" width="1334" height="886" style="object-position: 48% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="banquets"><button type="button" data-open="red-bag" aria-label="Open photo: Young woman in a black sequin gown and long gloves holding a red handbag"><img src="img/red-bag-520.webp" srcset="img/red-bag-520.webp 520w, img/red-bag-900.webp 900w, img/red-bag-1400.webp 1311w" sizes="(max-width: 760px) 150px, 15vw" width="1311" height="886" style="object-position: 56% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="banquets"><button type="button" data-open="mirror-suit" aria-label="Open photo: Young man in a velvet tuxedo facing a silver framed mirror"><img src="img/mirror-suit-520.webp" srcset="img/mirror-suit-520.webp 520w, img/mirror-suit-1400.webp 652w" sizes="(max-width: 760px) 150px, 15vw" width="652" height="982" style="object-position: 50% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="banquets"><button type="button" data-open="newtown" aria-label="Open photo: Couple in banquet wear under a graffitied flyover"><img src="img/newtown-520.webp" srcset="img/newtown-520.webp 520w, img/newtown-900.webp 900w, img/newtown-1400.webp 1334w" sizes="(max-width: 760px) 150px, 15vw" width="1334" height="886" style="object-position: 54% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="banquets"><button type="button" data-open="river-gown" aria-label="Open photo: Young woman holding out the skirt of a blue sequin gown in a stream"><img src="img/river-gown-520.webp" srcset="img/river-gown-520.webp 520w, img/river-gown-900.webp 900w, img/river-gown-1400.webp 1334w" sizes="(max-width: 760px) 150px, 15vw" width="1334" height="886" style="object-position: 51% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="banquets"><button type="button" data-open="mustang" aria-label="Open photo: Young woman in a rose gold gown stepping out of a red car"><img src="img/mustang-520.webp" srcset="img/mustang-520.webp 520w, img/mustang-900.webp 900w, img/mustang-1400.webp 1334w" sizes="(max-width: 760px) 150px, 15vw" width="1334" height="872" style="object-position: 66% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="portraits"><button type="button" data-open="half-face" aria-label="Open photo: Woman with a dark fringe half hidden behind a painted wall"><img src="img/half-face-520.webp" srcset="img/half-face-520.webp 520w, img/half-face-900.webp 900w, img/half-face-1400.webp 1334w" sizes="(max-width: 760px) 150px, 15vw" width="1334" height="886" style="object-position: 58% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="portraits"><button type="button" data-open="cameo" aria-label="Open photo: Studio portrait of a woman in a leather corset and cameo necklace"><img src="img/cameo-520.webp" srcset="img/cameo-520.webp 520w, img/cameo-1400.webp 652w" sizes="(max-width: 760px) 150px, 15vw" width="652" height="982" style="object-position: 50% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="portraits"><button type="button" data-open="field" aria-label="Open photo: Woman with curly hair resting her chin on her hand in long dry grass"><img src="img/field-520.webp" srcset="img/field-520.webp 520w, img/field-900.webp 900w, img/field-1400.webp 1334w" sizes="(max-width: 760px) 150px, 15vw" width="1334" height="886" style="object-position: 72% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="portraits"><button type="button" data-open="reflection" aria-label="Open photo: Woman in a fur gilet with her face reflected in dark metal"><img src="img/reflection-520.webp" srcset="img/reflection-520.webp 520w, img/reflection-1400.webp 652w" sizes="(max-width: 760px) 150px, 15vw" width="652" height="982" style="object-position: 50% 50%" decoding="async" alt=""></button></li>
+          <li data-kind="portraits"><button type="button" data-open="monochrome" aria-label="Open photo: Black and white close portrait of a woman looking away"><img src="img/monochrome-520.webp" srcset="img/monochrome-520.webp 520w, img/monochrome-1400.webp 652w" sizes="(max-width: 760px) 150px, 15vw" width="652" height="982" style="object-position: 50% 50%" decoding="async" alt=""></button></li>
         </ul>
         <div class="gate__text">
           <h1>Wedding and portrait photography, through George’s eyes</h1>
@@ -269,7 +271,7 @@
           </fieldset>
           <div>
             <label class="lab" for="name">Your name</label>
-            <input class="field" id="name" name="name" autocomplete="name" aria-describedby="name-err">
+            <input class="field" id="name" name="name" maxlength="80" autocomplete="name" aria-describedby="name-err">
             <span class="err" id="name-err" role="alert"></span>
           </div>
           <div>
@@ -279,9 +281,9 @@
           </div>
           <div class="full">
             <label class="lab" for="note">Venue, number of people, anything else (optional)</label>
-            <textarea class="field" id="note" name="note" rows="3"></textarea>
+            <textarea class="field" id="note" name="note" maxlength="500" rows="3"></textarea>
           </div>
-          <div class="full"><a class="btn btn--white" id="send" href="https://wa.me/27839766522" target="_blank" rel="noopener">Open in WhatsApp</a></div>
+          <div class="full"><a class="btn btn--white" id="send" href="https://wa.me/27839766522" target="_blank" rel="noopener">Open in WhatsApp</a><p class="form__note">Nothing is stored on this website. Your details only go into the WhatsApp message you send.</p></div>
         </form>
       </div>
     </section>
@@ -300,6 +302,17 @@
       </div>
     </div>
   </footer>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu__top"><img src="logo.svg" width="117" height="36" alt="Tru Mi Eyes"><button class="burger menu__x" type="button">Close</button></div>
+    <nav aria-label="Menu">
+      <a href="#photos">Photos</a>
+      <a href="#george">About George</a>
+      <a href="#enquire">Check your date</a>
+      <a href="https://tru-mi-eyes.vercel.app/login">Client sign in</a>
+    </nav>
+    <p>Call or WhatsApp George<br><a href="tel:+27839766522">+27 83 976 6522</a></p>
+  </dialog>
 
   <dialog class="box on-dark" aria-label="Photo viewer">
     <div class="box__top"><span class="box__n" aria-live="polite"></span><button class="round box__x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>

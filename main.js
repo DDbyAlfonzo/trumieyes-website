@@ -45,7 +45,7 @@
     const n = cards.length, way = ((MIDDLE[b.dataset.turn] - aim) % n + n) % n;
     base += way > n / 2 ? way - n : way; // the short way round
     const match = slides.findIndex((el) => el.dataset.kind === b.dataset.turn);
-    if (slides[on].dataset.kind !== b.dataset.turn) showSlide(match);
+    if (slides[on].dataset.kind !== b.dataset.turn && $("img", slides[match]).naturalWidth) showSlide(match);
     draw();
   }));
   /* Dragging or swiping sideways turns it too. */
@@ -78,6 +78,8 @@
     if (document.hidden || !gateSeen || !img.complete || !img.naturalWidth) showSlide.timer = setTimeout(next, 1000);
     else showSlide(to);
   };
+  const loadRest = () => navigator.connection?.saveData || $$("img[data-src]", gate).forEach((img) => { img.srcset = img.dataset.srcset || ""; img.src = img.dataset.src; });
+  document.readyState === "complete" ? loadRest() : addEventListener("load", loadRest);
   const pauseBtn = $(".pause");
   pauseBtn.addEventListener("click", () => {
     paused = !paused;
@@ -130,7 +132,9 @@
     gate.style.removeProperty("--u");
     words.style.transform = "";
     const clear = words.offsetTop + words.offsetHeight + Math.max(14, H * 0.022);
-    if (topSide.firstElementChild.offsetTop < clear) {
+    const tall = innerWidth / innerHeight <= 1;
+    if (tall) gate.style.setProperty("--y", `${clear + H * 0.035}px`);
+    else if (topSide.firstElementChild.offsetTop < clear) {
       gate.style.setProperty("--y", `${clear}px`);
       gate.style.setProperty("--u", `${Math.min(mid.offsetWidth / 41.5, (H - clear) / 205)}px`);
     }
@@ -152,11 +156,12 @@
       gateTop: gate.offsetTop, gateRun: gate.offsetHeight - H,
       cell: 0,
       radius: cards[0].offsetWidth / (innerWidth / innerHeight <= 1 ? 0.32 : 0.275),
-      pairTop: track.getBoundingClientRect().top + scrollY, pairRun: track.offsetHeight - innerHeight,
+      pairTop: track.getBoundingClientRect().top + scrollY, pairRun: track.offsetHeight - H,
     };
     m.cell = m.upright ? colA.firstElementChild.offsetWidth : colA.firstElementChild.offsetHeight;
     slides.forEach((el, i) => read(el, places[i]));
     draw();
+    if (!calm.matches) colA.style.transform = ""; // forces the pairs to be placed again for the new size
     place();
   };
 
@@ -164,7 +169,7 @@
     const live = root.classList.contains("live");
     const run = live ? clamp((scrollY - m.gateTop) / m.gateRun) : 0;
     const open = clamp((run - WAIT) / OPEN);
-    const t = ease(open), end = ease(clamp((open - 0.62) / 0.38));
+    const t = ease(open), end = ease(clamp((open - 0.8) / 0.2));
     aim = base + run * DRIFT;
     spread = t;
     wake();
@@ -182,18 +187,6 @@
     after.style.opacity = end;
     after.style.visibility = end > 0.05 ? "visible" : "hidden";
 
-    if (live) {
-      const at = clamp((scrollY - m.pairTop) / m.pairRun) * (count - 1) * 0.9999;
-      const step = Math.floor(at), x = step + ease(clamp((at - step - 0.22) / 0.56));
-      const axis = m.upright ? "X" : "Y";
-      colA.style.transform = `translate${axis}(${-x * m.cell}px)`;
-      colB.style.transform = `translate${axis}(${-(count - 1 - x) * m.cell}px)`;
-      /* each photo lags behind its frame and settles as the pair meets */
-      pairImgs.forEach((two, i) => {
-        const d = Math.max(-1, Math.min(1, i - x));
-        two.forEach((img, side) => { img.style.transform = Math.abs(i - x) > 1.05 ? "" : `translate${axis}(${(side ? 1 : -1) * d * 16}%) scale(${1 + Math.abs(d) * 0.34})`; });
-      });
-    } else colA.style.transform = colB.style.transform = "";
   };
   /* ---------- Depth: layers that move at their own speed, eased so they glide to a stop ---------- */
   const poster = $(".poster"), figure = $("img", poster), nameLines = $$(".name", poster), quote = $(".ease"), lines = $$(".ease__l"), ask = $(".ask"), foot = $(".foot"), footLogo = $(".foot__logo");
@@ -202,20 +195,43 @@
   let eased = scrollY, gliding = false, spots = null;
   const topOf = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
   function place() {
-    if (calm.matches) { spots = null; frames.forEach((li) => { li.style.transform = ""; }); for (const el of [figure, footLogo, ...nameLines]) el.style.transform = ""; for (const el of lines) { el.removeAttribute("style"); el.o = null; } return; }
+    if (calm.matches) { spots = null; frames.forEach((li) => { li.style.transform = ""; }); for (const el of [colA, colB, ...pairImgs.flat()]) el.style.transform = ""; pairImgs.flat().forEach((img) => { img.closest("li").inert = false; }); for (const el of [figure, footLogo, ...nameLines]) el.style.transform = ""; for (const el of lines) { el.removeAttribute("style"); el.o = null; } return; }
     spots = {
       frames: frames.filter((li) => !li.hidden).map((li, i) => ({ li, mid: topOf(li) + li.offsetHeight / 2, speed: innerWidth < 620 ? 0 : SPEED[i % SPEED.length] })),
-      poster: topOf(poster), posterRun: poster.offsetHeight, quote: topOf(quote), quoteRun: quote.offsetHeight - innerHeight, ask: topOf(ask), foot: topOf(foot), footH: foot.offsetHeight,
+      poster: topOf(poster), posterRun: poster.offsetHeight, quote: topOf(quote), quoteRun: quote.offsetHeight - m.H, ask: topOf(ask), foot: topOf(foot), footH: foot.offsetHeight,
     };
     glide();
   }
+  /* Pairs: driven by the eased scroll, so wheel clicks and flicks turn into one continuous glide. */
+  const soft = (n) => n * n * n * (n * (n * 6 - 15) + 10); // starts and stops with no jolt
+  const pairsAt = (y) => {
+    const at = clamp((y - m.pairTop) / m.pairRun) * (count - 1) * 0.9999, step = Math.floor(at);
+    const x = step + soft(clamp((at - step - 0.08) / 0.84)), axis = m.upright ? "X" : "Y";
+    const move = (px) => (m.upright ? `translate3d(${px}px,0,0)` : `translate3d(0,${px}px,0)`);
+    colA.style.transform = move(-x * m.cell);
+    colB.style.transform = move(-(count - 1 - x) * m.cell);
+    const current = Math.round(x);
+    if (current !== pairsAt.current) { // only the pair on screen can be tabbed to
+      pairsAt.current = current;
+      pairImgs.forEach((two, i) => two.forEach((img) => { img.closest("li").inert = i !== current; }));
+    }
+    pairImgs.forEach((two, i) => {
+      const d = i - x;
+      if (Math.abs(d) > 1.05) return;
+      two.forEach((img, side) => { img.style.transform = `translate${axis}(${(side ? 1 : -1) * d * 7}%) scale(1.15)`; });
+    });
+  };
   const glide = () => { if (!gliding) { gliding = true; requestAnimationFrame(drift); } };
-  const drift = () => {
+  let lastTime = 0;
+  const drift = (time) => {
     gliding = false;
     if (!spots) return;
-    eased += (scrollY - eased) * 0.13;
+    const dt = Math.min(50, time - lastTime || 16.7);
+    lastTime = time;
+    eased += (scrollY - eased) * (1 - Math.exp(-dt / 130)); // same feel on 60 and 120 Hz screens
     if (Math.abs(scrollY - eased) < 0.4 || Math.abs(scrollY - eased) > innerHeight * 3) eased = scrollY;
-    const H = innerHeight, W = innerWidth, near = eased + H / 2;
+    const H = m.H, W = m.W, near = eased + H / 2;
+    if (eased > m.pairTop - H * 1.5 && eased < m.pairTop + m.pairRun + H * 1.5 || !colA.style.transform) pairsAt(eased);
     for (const f of spots.frames) if (Math.abs(f.mid - near) < H * 1.1) f.li.style.transform = `translate3d(0,${(f.mid - near) * f.speed}px,0)`;
     const p = clamp((eased - spots.poster + H) / spots.posterRun), q = p - 0.57; // q is 0 when the poster has just filled the screen
     if (p > 0 && p < 1 || !figure.style.transform) {
@@ -258,20 +274,26 @@
     for (const para of $$(".story p")) storyWords.push(...split(para, false));
     const reader = new IntersectionObserver((entries) => { for (const e of entries) e.target.classList.toggle("lit", e.isIntersecting || e.boundingClientRect.top < 0); }, { rootMargin: "0px 0px -38%" });
     storyWords.forEach((w) => reader.observe(w));
-    /* The arch leans gently towards the pointer. */
-    const wheel = $(".wheel");
-    gatePin.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse" || spread > 0) return;
-      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-      wheel.style.translate = `${x * -26}px ${y * -14}px`;
-      words.style.translate = `${x * 10}px ${y * 6}px`;
-    });
   }
+
+  /* Get the pairs' photos decoded before they are needed, so none of them stalls the scroll. */
+  new IntersectionObserver((entries, watch) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    watch.disconnect();
+    pairImgs.flat().forEach((img) => { img.loading = "eager"; img.decode().catch(() => {}); });
+  }, { rootMargin: "150% 0px" }).observe(track);
 
   measure();
   showSlide(0);
   slides.forEach((el, i) => $("img", el).addEventListener("load", () => read(el, m.places[i])));
-  addEventListener("resize", measure);
+  /* Phones resize the window whenever the address bar slides away. Ignore that, or the page would jump mid-scroll. */
+  let was = [innerWidth, innerHeight];
+  addEventListener("resize", () => {
+    const only = innerWidth === was[0] && Math.abs(innerHeight - was[1]) < 170 && matchMedia("(pointer: coarse)").matches;
+    if (only) return;
+    was = [innerWidth, innerHeight];
+    measure();
+  });
   addEventListener("load", measure);
   calm.addEventListener("change", measure);
   document.fonts.ready.then(measure);
@@ -287,6 +309,14 @@
     else if (turn - y > 60) head.className = "head is-solid";
     last = y;
   };
+  const menu = $(".menu"), burger = $(".head .burger");
+  const menuState = (open) => burger.setAttribute("aria-expanded", open);
+  burger.addEventListener("click", () => { menu.showModal(); menuState(true); });
+  $(".menu__x").addEventListener("click", () => menu.close());
+  $$("nav a", menu).forEach((a) => a.addEventListener("click", () => menu.close()));
+  menu.addEventListener("close", () => menuState(false));
+  matchMedia("(min-width: 761px)").addEventListener("change", (e) => { if (e.matches && menu.open) menu.close(); });
+
   let queued = false;
   addEventListener("scroll", () => {
     if (queued) return;
